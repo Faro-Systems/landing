@@ -1,0 +1,25 @@
+(() => {
+  const toggle=document.querySelector('#faro-chat-toggle'), panel=document.querySelector('#faro-chat-panel');
+  const messages=document.querySelector('#chat-messages'), form=document.querySelector('#chat-form'), input=document.querySelector('#chat-input');
+  if(!toggle||!panel||!messages||!form||!input)return;
+  let lang=document.documentElement.lang==='es'?'es':'en';
+  const translations=()=>window.FARO_EXTRA_I18N?.[lang]||window.FARO_EXTRA_I18N?.en||{};
+  const say=(text,who)=>{const node=document.createElement('p');node.className='chat-message '+who;node.textContent=text;messages.append(node);messages.scrollTop=messages.scrollHeight;};
+  const answer=(intent)=>{const t=translations();say(t[intent]||t.chatUnknown,'assistant');};
+  const classify=(text)=>{const s=text.toLocaleLowerCase();
+    if(/php|security|seguridad|seguridat|patch|actualiz|version|versión/.test(s))return'chatPhp';
+    if(/job|career|vacan|vacat|trabajo|trabou|aplic|hiring|empleo|rol hab/.test(s))return'chatCareers';
+    if(/price|cost|precio|cu[aá]nto|tarifa|prijs|kosta/.test(s))return'chatPricing';
+    if(/host|server|servidor|hosting|cloud|nube|plataforma/.test(s))return'chatHosting';
+    if(/service|servicio|servisio|faro|integrat|software|sistema|project|proyecto|proyekto/.test(s))return'chatServices';
+    return'chatUnknown';
+  };
+  let welcomed=false;
+  const open=()=>{panel.hidden=false;toggle.setAttribute('aria-expanded','true');if(!welcomed){say(translations().chatWelcome,'assistant');welcomed=true;}input.focus();};
+  toggle.addEventListener('click',()=>panel.hidden?open():(panel.hidden=true,toggle.setAttribute('aria-expanded','false')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+  document.querySelector('#chat-close')?.addEventListener('click',()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();});
+  document.querySelectorAll('[data-chat-intent]').forEach(b=>b.addEventListener('click',()=>{if(panel.hidden)open();say(b.textContent.trim(),'user');answer(({services:'chatServices',php:'chatPhp',careers:'chatCareers'})[b.dataset.chatIntent]||'chatUnknown');}));
+  form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;say(value,'user');answer(classify(value));input.value='';});
+  window.addEventListener('faro:languagechange',e=>{lang=e.detail;messages.replaceChildren();welcomed=false;if(!panel.hidden){say(translations().chatWelcome,'assistant');welcomed=true;}});
+})();

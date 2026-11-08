@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/en';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    paths.push({ params: { lang: locale }, props: { lang: locale } });
+  }
+  return paths;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const title = isEs ? 'Diario de Ingeniería | Faro Systems' : 'Engineering Journal | Faro Systems';
+const description = isEs
+  ? 'Guías prácticas sobre seguridad PHP, modernización de aplicaciones, integraciones confiables y respaldos.'
+  : 'Practical guides for PHP security, application modernization, reliable integrations and backups.';
+const insightsEyebrow = isEs ? 'NOTAS DE CAMPO' : 'FIELD NOTES';
+const insightsH1 = isEs ? 'Guías prácticas para<br><em>el software que usas.</em>' : 'Engineering for everyday reliability.';
+const insightsLede = isEs
+  ? 'Artículos prácticas para empresas, responsables de operaciones y equipos técnicos: desde avisos urgentes de PHP hasta integraciones confiables. La información técnica cambia; revisa las fuentes primarias antes de actuar.'
+  : 'Practical guides for teams responsible for business software and the systems that connect them.';
+const insightsReviewedNote = isEs
+  ? 'Guía de seguridad revisada el 23 de octubre de 2026 · Consulta los avisos vigentes antes de hacer cambios.'
+  : 'Security guidance reviewed 23 October 2026 · Check live advisories before making changes.';
+const journalIndexTitle = isEs ? 'GUÍAS RECIENTES' : 'LATEST GUIDES';
+const journalCount = isEs ? '5 ARTÍCULOS PRÁCTICOS' : '5 PRACTICAL ARTICLES';
+const journalBack = isEs ? 'Todos los artículos ↑' : 'All articles ↑';
+const insightsSectionEyebrow = isEs ? 'DIARIO DE INGENIERÍA' : 'ENGINEERING JOURNAL';
+const insightsSectionH2 = isEs ? 'Notas prácticas para<br><em>los sistemas que importan.</em>' : 'Practical notes for<br><em>systems that matter.</em>';
+const insightsSectionIntro = isEs
+  ? 'Guías sobre seguridad PHP, mejoras seguras e integraciones, escritas para quienes responden por el software de la empresa.'
+  : 'Guides on PHP security, safer upgrades and integrations, written for people responsible for business software.';
+const insight1Tag = isEs ? 'AVISO DE SEGURIDAD' : 'SECURITY BRIEFING';
+const insight1Date = isEs ? '23 OCT 2026' : '23 OCT 2026';
+const insight1Title = isEs ? 'Actualización de seguridad PHP: qué deben hacer los equipos ahora' : 'PHP security update: what teams should do now';
+const insight1Text = isEs
+  ? 'Un plan de respuesta claro para la versión 8.5.12, incluyendo inventario, parches y verificación.'
+  : 'A clear response plan for the PHP 8.5.12 security release, including inventory, patching and verification.';
+const insight2Tag = isEs ? 'MEJORAS Y MANTENIMIENTO' : 'UPGRADES & MAINTENANCE';
+const insight2Evergreen = isEs ? 'GUIA DE INGENIERÍA' : 'ENGINEERING GUIDE';
+const insight2Title = isEs ? 'Planifica mejoras de PHP dentro del calendario operativo' : 'Make PHP upgrades part of the operating calendar';
+const insight2Text = isEs
+  ? 'Usa la ventana de soporte para planificar el cambio antes de que una versión se vuelva urgente.'
+  : 'Use the support window to plan change before a version becomes an emergency.';
+const insight3Tag = isEs ? 'INTEGRACIÓN' : 'INTEGRATION';
+const insight3Evergreen = isEs ? 'GUIA DE INGENIERÍA' : 'ENGINEERING GUIDE';
+const insight3Title = isEs ? 'Una integración solo es útil cuando falla correctamente' : 'An integration is only useful when failure is handled';
+const insight3Text = isEs
+  ? 'Diseña para timeouts, duplicados y caídas parciales antes de que afecten la operación.'
+  : 'Design for timeouts, duplicates and partial outages instead of assuming every request succeeds.';
+const insightsAll = isEs ? 'Explora el diario' : 'All articles ↑';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{insightsEyebrow}</span></p>
+    <h1>{insightsH1}</h1>
+    <p class="page-lede">{insightsLede}</p>
+    <p class="reviewed-note">{insightsReviewedNote}</p>
+  </section>
+
+  <section class="section-wrap journal-index" id="journal-index">
+    <div class="page-section-heading">
+      <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">01</span><span>{journalIndexTitle}</span></p>
+      <p>{journalCount}</p>
+    </div>
+    <div class="journal-grid">
+      <a class="journal-card" href="#article-1">
+        <div class="journal-card-meta"><span>{insight1Tag}</span><span>{insight1Date}</span></div>
+        <h3>{insight1Title}</h3>
+        <p>{insight1Text}</p>
+        <span class="journal-read">Read the guide <b aria-hidden="true">↗</b></span>
+      </a>
+      <a class="journal-card" href="#article-2">
+        <div class="journal-card-meta"><span>{insight2Tag}</span><span>{insight2Evergreen}</span></div>
+        <h3>{insight2Title}</h3>
+        <p>{insight2Text}</p>
+        <span class="journal-read">Read the guide <b aria-hidden="true">↗</b></span>
+      </a>
+      <a class="journal-card" href="#article-3">
+        <div class="journal-card-meta"><span>{insight3Tag}</span><span>{insight3Evergreen}</span></div>
+        <h3>{insight3Title}</h3>
+        <p>{insight3Text}</p>
+        <span class="journal-read">Read the guide <b aria-hidden="true">↗</b></span>
+      </a>
+    </div>
+    <div class="insights-all-link"><a class="text-link" href="/en/insights/"><span>{insightsAll}</span><span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="journal-articles">
+    <div class="section-wrap journal-article-list">
+      <article class="journal-article" id="article-1">
+        <div class="journal-article-head">
+          <span class="eyebrow eyebrow-muted">{insight1Tag}</span>
+          <a href="/en/insights/">Back to the journal</a>
+        </div>
+        <h2>{insight1Title}</h2>
+        <div class="article-body"><p>PHP published critical remote-code-execution fixes on 21 October and an additional session-upload-progress advisory on 23 October 2026. Here is a response checklist.</p><p>A clear response plan including inventory, patching and verification.</p></div>
+      </article>
+      <article class="journal-article" id="article-2">
+        <div class="journal-article-head">
+          <span class="eyebrow eyebrow-muted">{insight2Tag}</span>
+          <a href="/en/insights/">Back to the journal</a>
+        </div>
+        <h2>{insight2Title}</h2>
+        <div class="article-body"><p>Use the support window to plan change before a version becomes an emergency.</p></div>
+      </article>
+      <article class="journal-article" id="article-3">
+        <div class="journal-article-head">
+          <span class="eyebrow eyebrow-muted">{insight3Tag}</span>
+          <a href="/en/insights/">Back to the journal</a>
+        </div>
+        <h2>{insight3Title}</h2>
+        <div class="article-body"><p>Design for timeouts, duplicates and partial outages before that they affect operations.</p></div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+---

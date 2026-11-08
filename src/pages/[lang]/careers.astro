@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/en';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    paths.push({ params: { lang: locale }, props: { lang: locale } });
+  }
+  return paths;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const title = isEs ? 'Vacantes | Faro Systems' : 'Careers | Faro Systems';
+const description = isEs
+  ? 'Explora los roles de ingeniería y soluciones para clientes de Faro Systems.'
+  : 'Explore engineering and client solutions roles with Faro Systems.';
+
+const heroEyebrow = isEs ? 'TRABAJA EN FARO SYSTEMS' : 'CAREERS AT FARO SYSTEMS';
+const heroH1 = isEs ? 'Crea mejor software<br><em>desde donde trabajes.</em>' : 'Build better software<br><em>from wherever you work.</em>';
+const heroLede = isEs
+  ? 'Somos una empresa de ingeniería remota que trabaja con organizaciones de todo el Caribe. Valoramos la comunicación clara, la colaboración atenta y el tiempo para resolver problemas reales. Conoce las vacantes y nuestra forma de trabajar.'
+  : 'We are a remote-first engineering company working with organizations across the Caribbean. We value clear writing, thoughtful collaboration and focused time to solve real operational problems. Explore the open roles and how our team works.';
+
+const cultureEyebrow = isEs ? 'REMOTO POR DISEÑO' : 'REMOTE BY DESIGN';
+const cultureH2 = isEs ? 'Equipo distribuido.<br><em>Acuerdos compartidos.</em>' : 'Distributed team.<br><em>Shared standards.</em>';
+const principle1Title = isEs ? 'Claridad sin disponibilidad constante' : 'Clarity without constant availability';
+const principle1Text = isEs
+  ? 'Acordamos tiempos de respuesta y horarios compartidos; nadie se espera disponible en todo momento.'
+  : 'We agree on response times and shared hours; no one is expected to be online at every moment.';
+const principle2Title = isEs ? 'Responsabilidad compartida' : 'Shared ownership';
+const principle2Text = isEs
+  ? 'Combinamos el contexto del cliente con el criterio técnico y documentamos decisiones y entregas.'
+  : 'We pair client context with engineering judgment and document decisions and handovers.';
+const principle3Title = isEs ? 'Respeto del contexto local' : 'Respect for local context';
+const principle3Text = isEs
+  ? 'Respetamos las diferencias entre islas, culturas y estilos de trabajo mientras nos alineamos en objetivos comunes.'
+  : 'We respect differences across islands, cultures and working styles while aligning around shared outcomes.';
+
+const vacancyStatus = isEs ? '3 vacantes abiertas · remoto' : '3 open positions · remote';
+const vacancyText = isEs
+  ? 'Estamos contratando para los tres puestos publicados. Son puestos remotos enfocados en resolver necesidades de empresas del Caribe.'
+  : 'We are actively recruiting for the three roles below. Each role is remote and supports practical software work with Caribbean businesses.';
+const listingsEyebrow = isEs ? 'LISTADO DE VACANTES' : 'CURRENT LISTINGS';
+const listingsIntro = isEs
+  ? 'Súmate a un equipo remoto en integración de sistemas, modernización PHP y gestión de clientes. Revisa las responsabilidades y la experiencia de cada vacante.'
+  : 'Join a remote-first team across systems integration, PHP modernization and client delivery. Read each role for responsibilities and experience.';
+
+const job1Title = isEs ? 'Ingeniero/a de integración de sistemas' : 'Systems Integration Engineer';
+const job1Summary = isEs
+  ? 'Conecta las herramientas de las empresas y facilita el flujo confiable de pedidos y datos operativos.'
+  : 'Connect the tools businesses depend on and make orders and operational data flow reliably between them.';
+const job2Title = isEs ? 'Ingeniero/a de modernización de aplicaciones PHP' : 'PHP Application Modernization Engineer';
+const job2Summary = isEs
+  ? 'Actualiza aplicaciones PHP importantes con cambios cuidadosos y comprobables, sin perder el control del equipo.'
+  : 'Upgrade business-critical PHP applications in careful, testable steps that keep teams in control.';
+const job3Title = isEs ? 'Líder de soluciones y alianzas' : 'Client Solutions & Partnerships Lead';
+const job3Summary = isEs
+  ? 'Ayuda a los clientes a definir el problema, diseñar un proyecto práctico y mantener clara la entrega hasta el cierre.'
+  : 'Help clients define the right problem, shape a practical project and keep delivery clear from start to handover.';
+
+const futureEyebrow = isEs ? 'CONTRATACIÓN FUTURA' : 'FUTURE HIRING';
+const futureTitle = isEs ? 'Capacidades que sumaremos' : 'Capabilities we plan to add';
+const futureIntro = isEs
+  ? 'Estos son puestos previstos para el futuro, no vacantes actuales.'
+  : 'These are planned future roles, not current openings.';
+const future1Title = isEs ? 'Ingeniero/a de nube y plataformas' : 'Cloud & Platform Engineer';
+const future1Text = isEs
+  ? 'Crear entornos de despliegue, procesos con contenedores, monitoreo y respaldos confiables para sistemas de clientes.'
+  : 'Build dependable deployment environments, container workflows, monitoring and backup practices for client systems.';
+const future2Title = isEs ? 'Especialista en datos e informes' : 'Data & Reporting Specialist';
+const future2Text = isEs
+  ? 'Convertir datos empresariales en flujos confiables, tableros operativos e informes útiles.'
+  : 'Turn business data into dependable pipelines, operational dashboards and useful reports.';
+
+const applicationEyebrow = isEs ? 'SOLICITUD' : 'APPLICATION';
+const applicationTitle = isEs ? 'Postúlate a una vacante' : 'Tell us how you work.';
+const applicationIntro = isEs
+  ? 'Elige una vacante y comparte una breve presentación con un enlace a tu CV o portafolio.'
+  : 'Choose a listed role and share a short introduction with a link to your CV or portfolio.';
+const applicationSubmit = isEs ? 'Preparar correo de solicitud' : 'Prepare application email';
+const applicationNote = isEs
+  ? 'Comparte un enlace a tu CV o portafolio y una breve presentación. El formulario prepara un correo para que lo revises antes de enviarlo.'
+  : 'Share a CV or portfolio link and a short introduction. The form prepares an email for you to review before sending.';
+const applicationMissing = isEs
+  ? 'El correo de selección no está configurado; no se envió tu solicitud.'
+  : 'The careers email address is not configured, so your application has not been sent.';
+const applicationReady = isEs
+  ? 'Se abrirá el borrador en tu aplicación de correo. Revísalo y pulsa Enviar para postularte.'
+  : 'Your email app is opening with the application draft. Review it and press Send to apply.';
+const applicationError = isEs
+  ? 'Completa los campos requeridos y acepta abrir el correo.'
+  : 'Please complete the required fields and accept the email step.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{heroEyebrow}</span></p>
+    <h1>{heroH1}</h1>
+    <p class="page-lede">{heroLede}</p>
+  </section>
+
+  <section class="careers-culture" aria-labelledby="remote-culture-title">
+    <div class="section-wrap careers-culture-wrap">
+      <div class="careers-culture-heading">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-number">01</span><span>{cultureEyebrow}</span></p>
+        <h2 id="remote-culture-title">{cultureH2}</h2>
+      </div>
+      <div class="remote-principles">
+        <article class="remote-principle"><span class="remote-principle-number">01</span><div><h3>{principle1Title}</h3><p>{principle1Text}</p></div></article>
+        <article class="remote-principle"><span class="remote-principle-number">02</span><div><h3>{principle2Title}</h3><p>{principle2Text}</p></div></article>
+        <article class="remote-principle"><span class="remote-principle-number">03</span><div><h3>{principle3Title}</h3><p>{principle3Text}</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap careers-page-section">
+    <div class="vacancy-status">
+      <span class="vacancy-status-mark">↗</span>
+      <div>
+        <strong>{vacancyStatus}</strong>
+        <p>{vacancyText}</p>
+      </div>
+    </div>
+    <div class="page-section-heading">
+      <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">02</span><span>{listingsEyebrow}</span></p>
+      <p>{listingsIntro}</p>
+    </div>
+    <div class="jobs-list">
+      <article class="job-card" id="job-1">
+        <div class="job-meta"><span>REMOTE · SYSTEMS ENGINEERING</span><span class="job-status"><i></i><span>OPEN POSITION</span></span></div>
+        <h3>{job1Title}</h3>
+        <p class="job-summary">{job1Summary}</p>
+        <div class="job-detail-grid">
+          <div><h4>What you will do</h4><ul><li>Map APIs, data formats and operational handoffs with client teams.</li><li>Build and document integrations with validation, logging and recovery paths.</li><li>Plan retries, duplicate handling and safe credential storage.</li><li>Support testing, release and handover with clear runbooks.</li></ul></div>
+          <div><h4>What we are looking for</h4><ul><li>Experience with HTTP APIs, JSON, SQL and a server-side language.</li><li>Comfort tracing issues across logs and connected systems.</li><li>Clear written communication and a habit of documenting decisions.</li><li>Professional English; Spanish is useful for client collaboration.</li></ul></div>
+        </div>
+        <button class="button button-primary job-apply" type="button">Apply for this role<span aria-hidden="true">↗</span></button>
+      </article>
+      <article class="job-card" id="job-2">
+        <div class="job-meta"><span>REMOTE · APPLICATION ENGINEERING</span><span class="job-status"><i></i><span>OPEN POSITION</span></span></div>
+        <h3>{job2Title}</h3>
+        <p class="job-summary">{job2Summary}</p>
+        <div class="job-detail-grid">
+          <div><h4>What you will do</h4><ul><li>Assess supported PHP versions, dependencies, framework health and deployment paths.</li><li>Prepare upgrade plans with compatibility checks and rollback criteria.</li><li>Improve automated checks, code quality and security maintenance routines.</li><li>Write change notes and explain risk in language teams can act on.</li></ul></div>
+          <div><h4>What we are looking for</h4><ul><li>Professional experience maintaining PHP applications and using Composer.</li><li>Working knowledge of HTTP, SQL, Linux deployment and version control.</li><li>Practical skill in compatibility checks, patching and release planning.</li><li>Can improve inherited code without defaulting to a full rewrite.</li></ul></div>
+        </div>
+        <button class="button button-primary job-apply" type="button">Apply for this role<span aria-hidden="true">↗</span></button>
+      </article>
+      <article class="job-card" id="job-3">
+        <div class="job-meta"><span>REMOTE · CLIENT DELIVERY</span><span class="job-status"><i></i><span>OPEN POSITION</span></span></div>
+        <h3>{job3Title}</h3>
+        <p class="job-summary">{job3Summary}</p>
+        <div class="job-detail-grid">
+          <div><h4>What you will do</h4><ul><li>Lead discovery conversations about workflows, systems and business impact.</li><li>Shape proposals with scope, assumptions, milestones and acceptance criteria.</li><li>Coordinate delivery, communication and follow-up across client and engineering teams.</li><li>Develop relationships with local technology providers and business communities.</li></ul></div>
+          <div><h4>What we are looking for</h4><ul><li>Experience in B2B technology, consulting, software delivery or business operations.</li><li>Strong listening, writing, facilitation and commercial judgment.</li><li>Can explain technical work clearly and set honest expectations.</li><li>Professional English; Spanish is valuable for Caribbean client work.</li></ul></div>
+        </div>
+        <button class="button button-primary job-apply" type="button">Apply for this role<span aria-hidden="true">↗</span></button>
+      </article>
+    </div>
+  </section>
+
+  <section class="future-roles">
+    <div class="section-wrap future-inner">
+      <p class="eyebrow eyebrow-light"><span class="eyebrow-number">03</span><span>{futureEyebrow}</span></p>
+      <div class="future-heading">
+        <h2>{futureTitle}</h2>
+        <p>{futureIntro}</p>
+      </div>
+      <div class="future-grid">
+        <article><span>01 / FUTURE ROLE</span><h3>{future1Title}</h3><p>{future1Text}</p></article>
+        <article><span>02 / FUTURE ROLE</span><h3>{future2Title}</h3><p>{future2Text}</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="application-section" id="apply">
+    <div class="section-wrap application-wrap">
+      <div>
+        <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">04</span><span>{applicationEyebrow}</span></p>
+        <h2>{applicationTitle}</h2>
+        <p class="application-intro">{applicationIntro}</p>
+        <p aria-live="polite" class="application-note" id="application-note">{applicationNote}</p>
+      </div>
+      <form class="application-form" id="application-form">
+        <label>
+          <span>Role</span>
+          <select id="application-role" name="role" required>
+            <option value="">Select a role</option>
+            <option value="job1">Systems Integration Engineer</option>
+            <option value="job2">PHP Application Modernization Engineer</option>
+            <option value="job3">Client Solutions &amp; Partnerships Lead</option>
+          </select>
+        </label>
+        <label><span>Full name</span><input autocomplete="name" name="name" required /></label>
+        <label><span>Email address</span><input autocomplete="email" name="email" required type="email" /></label>
+        <label><span>Country or territory</span><input autocomplete="country-name" name="region" required /></label>
+        <label><span>CV or portfolio link</span><input name="portfolio" placeholder="https://" required type="url" /></label>
+        <label><span>A few lines about your interest</span><textarea name="why" required rows="4"></textarea></label>
+        <label class="application-consent">
+          <input name="consent" required type="checkbox" />
+          <span>I agree to open an email addressed to Faro Systems with the details above.</span>
+        </label>
+        <button class="button button-primary" type="submit">
+          <span>{applicationSubmit}</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <p aria-live="polite" class="application-result" id="application-result"></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+---

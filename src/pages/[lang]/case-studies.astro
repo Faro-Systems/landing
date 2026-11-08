@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/en';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    paths.push({ params: { lang: locale }, props: { lang: locale } });
+  }
+  return paths;
+}
+
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'Case studies | Faro Systems',
+    description: 'Case studies and capability proof from Faro Systems.',
+    eyebrow: 'CAPABILITY',
+    h1: 'Case studies',
+    lede: 'Case studies and capability proof from Faro Systems.',
+    proofEyebrow: 'CAPABILITY PROOF',
+    proofBody:
+      'Faro Systems uses personal and open-source projects to show integration, modernization and operations work. Each label is honest about what the project is and what it was built to do.',
+    projectsEyebrow: 'PROJECTS',
+    projectsBody:
+      'The published labels cover personal and open-source software work, including Caribbean business systems and application modernization efforts. Details and scope remain project-specific rather than client-confidential.',
+  },
+  es: {
+    title: 'Estudios de caso | Faro Systems',
+    description: 'Estudios de caso y prueba de capacidad de Faro Systems.',
+    eyebrow: 'CAPACIDAD',
+    h1: 'Estudios de caso',
+    lede: 'Estudios de caso y prueba de capacidad de Faro Systems.',
+    proofEyebrow: 'PRUEBA DE CAPACIDAD',
+    proofBody:
+      'Faro Systems usa proyectos personales y de código abierto para mostrar integración, modernización y trabajo operativo. Cada etiqueta es honesta sobre qué es el proyecto y para qué se hizo.',
+    projectsEyebrow: 'PROYECTOS',
+    projectsBody:
+      'Las etiquetas publicadas cubren trabajo personal y de código abierto, incluyendo sistemas de negocio caribeños y modernizaciones de aplicaciones. Los detalles y alcance siguen siendo específicos del proyecto.',
+  },
+  fr: {
+    title: 'Études de cas | Faro Systems',
+    description: 'Études de cas et preuve de capacité de Faro Systems.',
+    eyebrow: 'CAPACITÉ',
+    h1: 'Études de cas',
+    lede: 'Études de cas et preuve de capacité de Faro Systems.',
+    proofEyebrow: 'PREUVE DE CAPACITÉ',
+    proofBody:
+      'Faro Systems utilise des projets personnels et open source pour montrer le travail d’intégration, de modernisation et d’exploitation. Chaque libellé reste honnête sur ce qu’est le projet et ce pour quoi il a été construit.',
+    projectsEyebrow: 'PROJETS',
+    projectsBody:
+      'Les libellés publiés couvrent des travaux logiciels personnels et open source, y compris des systèmes métier caribéens et des efforts de modernisation d’applications. Les détails et le périmètre restent propres à chaque projet plutôt que confidentiels.',
+  },
+  pap: {
+    title: 'Studion di kaso | Faro Systems',
+    description: 'Studion di kaso y prueba di kapasidad di Faro Systems.',
+    eyebrow: 'KAPASIDAD',
+    h1: 'Studion di kaso',
+    lede: 'Studion di kaso y prueba di kapasidad di Faro Systems.',
+    proofEyebrow: 'PRUEBA DI KAPASIDAD',
+    proofBody:
+      'Faro Systems ta usa proyekto personal y di kòdi abierto pa mustra trabayu di integrashon, modernizasyon y operashon. Kada label ta onesto tokante kiko e proyekto ta y kiko el a ser construí pa.',
+    projectsEyebrow: 'PROYEKTOS',
+    projectsBody:
+      'Label publiká ta kubri trabayu di software personal y di kòdi abierto, inkluendo sistem di negosio karibano y esfors di modernizasyon di aplikashon. Detay y sañamentu ta keda espesífiko di cada proyekto, no konfidensyal di klient.',
+  },
+};
+
+const t = T[lang] ?? T.en;
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{t.eyebrow}</span></p>
+    <h1>{t.h1}</h1>
+    <p class="page-lede">{t.lede}</p>
+  </section>
+  <section>
+    <div class="section-wrap">
+      <h2>{t.proofEyebrow}</h2>
+      <p>{t.proofBody}</p>
+      <h2>{t.projectsEyebrow}</h2>
+      <p>{t.projectsBody}</p>
+    </div>
+  </section>
+</BaseLayout>
+---

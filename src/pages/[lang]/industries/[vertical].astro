@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { locales } from '../../../i18n/en';
+
+export async function getStaticPaths() {
+  const verticals = ['accounting', 'healthcare', 'distribution', 'hospitality', 'financial-services'];
+  const paths = [];
+  for (const locale of locales) {
+    for (const vertical of verticals) {
+      paths.push({ params: { lang: locale, vertical }, props: { lang: locale, vertical } });
+    }
+  }
+  return paths;
+}
+
+const { lang, vertical }: { lang: string; vertical: string } = Astro.props;
+
+const T = {
+  en: {
+    eyebrow: 'INDUSTRIES',
+    fallback: 'Industries',
+    lede: 'Where Faro Systems adds the most value: systems that run real business.',
+    body: 'Faro Systems works with organizations in this sector on system integration, application modernization and operational reporting. The engagement scope is agreed per client rather than fixed across industries.',
+    titles: {
+      accounting: 'Accounting & Finance',
+      healthcare: 'Healthcare & Clinics',
+      distribution: 'Distribution & Retail',
+      hospitality: 'Hospitality & Tourism',
+      'financial-services': 'Financial Services',
+    },
+  },
+  es: {
+    eyebrow: 'INDUSTRIAS',
+    fallback: 'Industrias',
+    lede: 'Dónde Faro Systems añade más valor: sistemas que gestionan negocios reales.',
+    body: 'Faro Systems trabaja con organizaciones en este sector en integración de sistemas, modernización de aplicaciones e información operativa. El alcance del proyecto se acuerda por cliente en lugar de ser fijo por industria.',
+    titles: {
+      accounting: 'Contabilidad y finanzas',
+      healthcare: 'Salud y clínicas',
+      distribution: 'Distribución y comercio',
+      hospitality: 'Hospitalidad y turismo',
+      'financial-services': 'Servicios financieros',
+    },
+  },
+  fr: {
+    eyebrow: 'SECTEURS',
+    fallback: 'Secteurs',
+    lede: 'Là où Faro Systems apporte le plus : des systèmes qui font tourner de vraies entreprises.',
+    body: 'Faro Systems travaille avec des organisations de ce secteur sur l’intégration de systèmes, la modernisation d’applications et le reporting opérationnel. Le périmètre de la mission est convenu par client plutôt que fixé par secteur.',
+    titles: {
+      accounting: 'Comptabilité et finance',
+      healthcare: 'Santé et cliniques',
+      distribution: 'Distribution et commerce',
+      hospitality: 'Hôtellerie et tourisme',
+      'financial-services': 'Services financiers',
+    },
+  },
+  pap: {
+    eyebrow: 'SEKTOR',
+    fallback: 'Sektor',
+    lede: 'Ndindon ku Faro Systems ta duna valor mas: sistema ku ta lansa negosio real.',
+    body: 'Faro Systems ta trabaha ku organizashon den sektor aki pa integrashon di sistema, modernizasyon di aplikashon y raport operativ. Alcance di trabayu ta korda ku klient, no fix pa sektor.',
+    titles: {
+      accounting: 'Kontabilidad i finans',
+      healthcare: 'Salut i klinika',
+      distribution: 'Distribushon y komès',
+      hospitality: 'Hoteleria y turismu',
+      'financial-services': 'Servisio financiero',
+    },
+  },
+};
+
+const t = T[lang] ?? T.en;
+const heading = t.titles[vertical] ?? t.fallback;
+---
+
+<BaseLayout title={`${heading} | Faro Systems`} description="Industries Faro Systems serves.">
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{t.eyebrow}</span></p>
+    <h1>{heading}</h1>
+    <p class="page-lede">{t.lede}</p>
+  </section>
+  <section>
+    <div class="section-wrap">
+      <p>{t.body}</p>
+    </div>
+  </section>
+</BaseLayout>
+---

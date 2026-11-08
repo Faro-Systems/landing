@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/en';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    paths.push({ params: { lang: locale }, props: { lang: locale } });
+  }
+  return paths;
+}
+
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'About | Faro Systems',
+    description: 'Faro Systems is a Caribbean software and systems engineering company.',
+    eyebrow: 'ABOUT',
+    h1: 'About',
+    lede: 'Faro Systems is a Caribbean software and systems engineering company.',
+    whoEyebrow: 'WHO WE ARE',
+    whoBody:
+      'Faro Systems is a Caribbean software and systems engineering company. We help organizations that depend on several systems, custom software or data-heavy processes improve how their software works.',
+    whatEyebrow: 'WHAT WE DO',
+    whatBody:
+      'We connect business applications, modernize PHP software and improve operational data and reporting through scoped engagements.',
+    honestEyebrow: 'HOW WE STAY HONEST',
+    honestBody:
+      'The company presents its team capability without claiming an operating history, client work, metrics, certifications or testimonials that cannot be verified.',
+  },
+  es: {
+    title: 'Nosotros | Faro Systems',
+    description: 'Faro Systems es una empresa caribeña de ingeniería de software y sistemas.',
+    eyebrow: 'NOSOTROS',
+    h1: 'Nosotros',
+    lede: 'Faro Systems es una empresa caribeña de ingeniería de software y sistemas.',
+    whoEyebrow: 'QUIÉNES SOMOS',
+    whoBody:
+      'Faro Systems es una empresa caribeña de ingeniería de software y sistemas. Ayudamos a organizaciones que dependen de varios sistemas, software personalizado o procesos basados en datos a mejorar cómo funciona su software.',
+    whatEyebrow: 'LO QUE HACEMOS',
+    whatBody:
+      'Conectamos aplicaciones de negocio, modernizamos software PHP y mejoramos la información operativa y los reportes mediante proyectos acotados.',
+    honestEyebrow: 'CÓMO NOS MANTENEMOS HONESTOS',
+    honestBody:
+      'La empresa presenta su capacidad de equipo sin reclamar una historia operativa, trabajo de clientes, métricas, certificaciones o testimonios que no pueden verificarse.',
+  },
+  fr: {
+    title: 'À propos | Faro Systems',
+    description: 'Faro Systems est une société caraïbéenne d’ingénierie logicielle et de systèmes.',
+    eyebrow: 'À PROPOS',
+    h1: 'À propos',
+    lede: 'Faro Systems est une société caraïbéenne d’ingénierie logicielle et de systèmes.',
+    whoEyebrow: 'QUI SOMMES-NOUS',
+    whoBody:
+      'Faro Systems est une société caraïbéenne d’ingénierie logicielle et de systèmes. Nous aidons les organisations qui dépendent de plusieurs systèmes, de logiciels sur mesure ou de processus riches en données à améliorer le fonctionnement de leurs logiciels.',
+    whatEyebrow: 'CE QUE NOUS FAISONS',
+    whatBody:
+      'Nous connectons les applications métier, modernisons les logiciels PHP et améliorons les données opérationnelles et le reporting via des projets cadrés.',
+    honestEyebrow: 'NOTRE HONNÊTETÉ',
+    honestBody:
+      'L’entreprise présente les compétences de son équipe sans revendiquer d’historique d’exploitation, de références clients, de métriques, de certifications ou de témoignages qui ne peuvent pas être vérifiés.',
+  },
+  pap: {
+    title: 'Sobri nos | Faro Systems',
+    description: 'Faro Systems ta un kompañia karibana di software y sistema.',
+    eyebrow: 'SOBRI NOS',
+    h1: 'Sobri nos',
+    lede: 'Faro Systems ta un kompañia karibana di software y sistema.',
+    whoEyebrow: 'KEN TA NOS',
+    whoBody:
+      'Faro Systems ta un kompañia karibana di software y sistema. Nos ta yuda organizashon ku depende di mas sistema, software persunal ò prosesu ku ta hanzu data pa melorá komo software ta funshoná.',
+    whatEyebrow: 'LÒKI NOS TA FAS',
+    whatBody:
+      'Nos ta konektá aplikashon di negosio, modernisá software PHP y melorá datus operativ y raport cu proyekto ku ta klar.',
+    honestEyebrow: 'KOMO NOS TA WARDA HONESTIDAT',
+    honestBody:
+      'Kompañia ta presentá kapasidad di su team sin reklamá istoria operativ, trabaya di klient, métrika, sertifikashon ò testimonio ku no por verifisá.',
+  },
+};
+
+const t = T[lang] ?? T.en;
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{t.eyebrow}</span></p>
+    <h1>{t.h1}</h1>
+    <p class="page-lede">{t.lede}</p>
+  </section>
+  <section>
+    <div class="section-wrap">
+      <h2>{t.whoEyebrow}</h2>
+      <p>{t.whoBody}</p>
+      <h2>{t.whatEyebrow}</h2>
+      <p>{t.whatBody}</p>
+      <h2>{t.honestEyebrow}</h2>
+      <p>{t.honestBody}</p>
+    </div>
+  </section>
+</BaseLayout>
+---

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { locales } from '../../../i18n/en';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    paths.push({ params: { lang: locale }, props: { lang: locale } });
+  }
+  return paths;
+}
+
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'Industries | Faro Systems',
+    description:
+      'Industries Faro Systems serves: accounting, healthcare, distribution, hospitality and financial services.',
+    eyebrow: 'INDUSTRIES',
+    h1: 'Industries',
+    lede: 'Where Faro Systems adds the most value: systems that run real business.',
+    list: [
+      {
+        title: 'Accounting & finance',
+        body: 'Buyer: accounting firms and finance teams of SMEs. Pain: manual reconciliation, scattered tools, reporting. Offer: document portals, accounting-software integrations, bank reconciliation automation, reporting.',
+      },
+      {
+        title: 'Healthcare & clinics',
+        body: 'Buyer: clinics, outpatient practices, diagnostic centers, small hospitals. Pain: scheduling, records, billing and insurance, labs and pharmacy, inventory, reporting.',
+      },
+      {
+        title: 'Distribution & retail',
+        body: 'Buyer: importers, wholesalers, supermarkets, hospitality groups, logistics. Pain: POS, inventory and accounting, e-commerce, delivery, stock and order sync.',
+      },
+      {
+        title: 'Hospitality & tourism',
+        body: 'Buyer: hotels, restaurants, tour operators, car rentals. Pain: PMS, POS and booking channels, payments, reporting.',
+      },
+      {
+        title: 'Financial services',
+        body: 'Buyer: credit unions, cooperatives, SME lenders, payment providers. Pain: payment integration, reconciliation, member and credit portals, reporting.',
+      },
+    ],
+  },
+  es: {
+    title: 'Industrias | Faro Systems',
+    description:
+      'Industrias que Faro Systems sirve: contabilidad, salud, distribución, hospitalidad y servicios financieros.',
+    eyebrow: 'INDUSTRIAS',
+    h1: 'Industrias',
+    lede: 'Dónde Faro Systems añade más valor: sistemas que gestionan negocios reales.',
+    list: [
+      {
+        title: 'Contabilidad y finanzas',
+        body: 'Comprador: firmas de contabilidad y equipos financieros de PYMES. Problema: conciliación manual, herramientas dispersas, reportes. Oferta: portales de documentos, integraciones de software contable, conciliación bancaria, reportes.',
+      },
+      {
+        title: 'Salud y clínicas',
+        body: 'Comprador: clínicas, consultorios, centros de diagnóstico, pequeños hospitales. Problema: agenda, expedientes, facturación e seguros, laboratorio y farmacia, inventario, reportes.',
+      },
+      {
+        title: 'Distribución y comercio',
+        body: 'Comprador: importadores, mayoristas, supermercados, grupos de hospitalidad, logística. Problema: POS, inventario y contabilidad, e-commerce, entregas, sincronización de stock y pedidos.',
+      },
+      {
+        title: 'Hospitalidad y turismo',
+        body: 'Comprador: hoteles, restaurantes, operadores turísticos, alquiler de vehículos. Problema: PMS, POS y canales de reserva, pagos, reportes.',
+      },
+      {
+        title: 'Servicios financieros',
+        body: 'Comprador: cooperativas, mutuas, prestamistas de PYMES, proveedores de pagos. Problema: integración de pagos, conciliación, portales de socios y créditos, reportes.',
+      },
+    ],
+  },
+  fr: {
+    title: 'Secteurs | Faro Systems',
+    description:
+      'Secteurs desservis par Faro Systems : comptabilité, santé, distribution, hôtellerie et services financiers.',
+    eyebrow: 'SECTEURS',
+    h1: 'Secteurs',
+    lede: 'Là où Faro Systems apporte le plus : des systèmes qui font tourner de vraies entreprises.',
+    list: [
+      {
+        title: 'Comptabilité et finance',
+        body: 'Acheteur : cabinets comptables et équipes financières des PME. Difficulté : rapprochement manuel, outils dispersés, reporting. Offre : portails de documents, intégrations de logiciels comptables, rapprochement bancaire, reporting.',
+      },
+      {
+        title: 'Santé et cliniques',
+        body: 'Acheteur : cliniques, cabinets libéraux, centres de diagnostic, petits hôpitaux. Difficulté : planification, dossiers, facturation et assurance, laboratoire et pharmacie, inventaire, reporting.',
+      },
+      {
+        title: 'Distribution et commerce',
+        body: 'Acheteur : importateurs, grossistes, supermarchés, groupes hôteliers, logistique. Difficulté : caisse, inventaire et comptabilité, e-commerce, livraison, synchronisation des stocks et commandes.',
+      },
+      {
+        title: 'Hôtellerie et tourisme',
+        body: 'Acheteur : hôtels, restaurants, tour-opérateurs, loueurs de voitures. Difficulté : PMS, caisse et canaux de réservation, paiements, reporting.',
+      },
+      {
+        title: 'Services financiers',
+        body: 'Acheteur : coopératives, caisses d’épargne, prêteurs aux PME, prestataires de paiement. Difficulté : intégration des paiements, rapprochement, portails membres et crédits, reporting.',
+      },
+    ],
+  },
+  pap: {
+    title: 'Sektor | Faro Systems',
+    description:
+      'Sektor ku Faro Systems ta sirbi: kontabilidad, salud, distribushon, hoteleria y servisio financiero.',
+    eyebrow: 'SEKTOR',
+    h1: 'Sektor',
+    lede: 'Ndindon ku Faro Systems ta duna valor mas: sistema ku ta lansa negosio real.',
+    list: [
+      {
+        title: 'Kontabilidad i finans',
+        body: 'Kompra(or): kabinete di kontabilidad y team finanz di PME. Problema: konciliashon manual, tool sseparate, raport. Oferta: portal di dokumentu, integrashon ku software di kontabilidad, konciliashon bankario, raport.',
+      },
+      {
+        title: 'Salut i klinika',
+        body: 'Kompra(or): klinika, konsulta pribá, sentro di diagnóstiko, hospital chiki. Problema: planifikashon, dosier, fakturashon y seguro, laboratorio y farmasia, inventario, raport.',
+      },
+      {
+        title: 'Distribushon y komès',
+        body: 'Kompra(or): importador, mayorista, supermerká, grup di hotel, logístika. Problema: POS, inventario y kontabilidad, e-commerce, entrega, sinkronizasyon di stòk y orden.',
+      },
+      {
+        title: 'Hoteleria y turismu',
+        body: 'Kompra(or): hotel, restoran, tour operator, rent-a-car. Problema: PMS, POS y kanál di reserbashon, pago, raport.',
+      },
+      {
+        title: 'Servisio financiero',
+        body: 'Kompra(or): kooperativa, kaha di savings, prestador pa PME, provedor di pago. Problema: integrashon di pago, konciliashon, portal di miembru y kredito, raport.',
+      },
+    ],
+  },
+};
+
+const t = T[lang] ?? T.en;
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{t.eyebrow}</span></p>
+    <h1>{t.h1}</h1>
+    <p class="page-lede">{t.lede}</p>
+  </section>
+  <section>
+    <div class="section-wrap">
+      {t.list.map((item) => (
+        <div>
+          <h2>{item.title}</h2>
+          <p>{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+---

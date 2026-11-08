@@ -1,0 +1,396 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/en';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of locales) {
+    paths.push({ params: { lang: locale }, props: { lang: locale } });
+  }
+  return paths;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+const pick = (en: string, es: string, fr: string, pap: string) =>
+  lang === 'es' ? es : lang === 'fr' ? fr : lang === 'pap' ? pap : en;
+
+const title = pick('Faro Systems — Business software, working as one', 'Faro Systems — Software que trabaja en conjunto', 'Faro Systems — Logiciels métier qui travaillent ensemble', 'Faro Systems — Software di negosio ku trabaha hende');
+const description = pick(
+  'Faro Systems integrates business applications, improves data flows and modernizes software for Caribbean organizations.',
+  'Ingeniería de software remota para empresas del Caribe: integración de sistemas, modernización PHP y automatización.',
+  'Faro Systems connecte les applications métier, améliore les flux de données et modernise les logiciels pour les organisations caribéennes.', 'Faro Systems konektá aplikashon di negosio, melorá fluj di data y modernisá software pa organizashon karibano.');
+
+const heroEyebrow = pick('CARIBBEAN SOFTWARE & SYSTEMS', 'SOFTWARE Y SISTEMAS CARIBEÑOS', 'LOGICIEL ET SYSTÈMES CARIBÉENS', 'SOFTWARE Y SISTEMA KARIBANO');
+const heroH1 = pick('Business software,<br><em>working as one.</em>', 'Software,<br><em>que trabaja en conjunto.</em>', 'Logiciels métier,<br><em>qui travaillent ensemble.</em>', 'Software di negosio,<br><em>ku trabaha hende.</em>');
+const heroLede = pick(
+  'Faro Systems connects business applications, improves data flows and modernizes the software organizations depend on — through defined projects delivered in practical stages.',
+  'Faro Systems conecta aplicaciones empresariales, mejora los flujos de datos y moderniza los software que las organizaciones dependen — mediante proyectos definidos y entregados en etapas prácticas.',
+  'Faro Systems connecte les applications métier, améliore les flux de données et modernise les logiciels dont les organisations dépendent — via des projets définis et livrés par étapes concrètes.', 'Faro Systems konektá aplikashon di negosio, melorá fluj di data y modernisá software ku organizashon ta depende di — thru proyekto ku ta klar y ku ta entrega pa etapas real.');
+const heroCta = pick('Discuss a project', 'Hablemos de tu proyecto', 'Discutons de votre projet', 'Konversá di tu proyekto');
+const heroSecondary = pick('Explore our services', 'Explora nuestros servicios', 'Explorez nos services', 'Esplora nursi servisio');
+
+const signalOne = pick('LESS DOUBLE ENTRY', 'MENOR CARGA MANUAL', 'MOINS DE SAISIE MANUELLE', 'MENOS ENTRADA MANUAL');
+const signalTwo = pick('BETTER FLOW BETWEEN TOOLS', 'MEJOR FLUJO ENTRE HERRAMIENTAS', 'MEILLEUR FLUX ENTRE LES OUTILS', 'MEHOR FLUJ ENTRE TOOL');
+const signalThree = pick('SAFER, STEADY MODERNIZATION', 'MODERNIZACIÓN MÁS SEGURA', 'MODERNISATION PLUS SÛRE', 'MODERNISASHON MAS SEGUR');
+const signalFour = pick('CLEARER BUSINESS DATA', 'DATOS COMPARTIDOS', 'DONNÉES PARTAGÉES', 'DATA COMPARTÍ');
+
+const servicesEyebrow = pick('WHAT WE DO', 'LO QUE HACEMOS', 'CE QUE NOUS FAISONS', 'LO KI NOS BAKA');
+const servicesH2 = pick('Good systems make<br><em>work feel lighter.</em>', 'Los sistemas buenos hacen<br><em>el trabajo más ligero.</em>', 'Les bons systèmes rendent<br><em>le travail plus léger.</em>', 'Sistem bon ta haci<br><em>trabahu mas liher.</em>');
+const servicesIntro = pick(
+  'When information is split between tools, teams spend time reconciling and re-entering it. Faro Systems connects existing systems and improves essential software through scoped engagements.',
+  'Cuando la información está dividida entre herramientas, los equipos pasan tiempo en conciliaciones y reingresos. Faro Systems conecta sistemas existentes y mejora el software esencial mediante proyectos delimitados.',
+  'Quand l’information est répartie entre plusieurs outils, les équipes perdent du temps à réconcilier et à ressaisir. Faro Systems connecte les systèmes existants et améliore le logiciel essentiel via des projets cadrés.', 'Ku informashon ta repartí entre varios tool, e team ta pasa tempu koncilié i endosé. Faro Systems konektá sistem nan i melorá software esensal ku proyekto ku ta klar.');
+const service1Index = pick('01 / INTEGRATE', '01 / INTEGRAR', '01 / INTÉGRER', '01 / KONEKTÁ');
+const service1Title = pick('Business system integration', 'Integración de sistemas de negocio', 'Intégration des systèmes métier', 'Integrashon di sistem di negosio');
+const service1Text = pick(
+  'Connect order, customer, inventory and accounting systems so information moves without constant copying and re-entry.',
+  'Conecta los sistemas de pedidos, clientes, inventario y contabilidad para que la información se mueva sin copia y reingreso constante.',
+  'Connectez les systèmes de commandes, clients, inventaire et comptabilité pour que l’information circule sans copie ni ressaisie constante.', 'Konektá sistem di orden, kustomer, inventario y kontabilidad pa informashon ta move sin kopi konstante i entrada di novo.');
+const service1Tags = pick(
+  ['API integrations', 'Data synchronization', 'Workflow automation'],
+  ['Integraciones API', 'Sincronización de datos', 'Automatización de flujos'],
+  ['Intégrations API', 'Synchronisation des données', 'Automatisation des flux'], ['Integrashon API', 'Sinkronizasyon di data',
+  'Automatizasyon di workflow']
+);
+
+const service2Index = pick('02 / MODERNIZE', '02 / MODERNIZAR', '02 / MODERNISER', '02 / MODERNISÁ');
+const service2Title = pick('Application modernization', 'Modernización de aplicaciones', 'Modernisation des applications', 'Modernizashon di aplikashon');
+const service2Text = pick(
+  'Improve older custom software in controlled stages, so your business can keep operating while the system gets easier to change.',
+  'Mejora software PHP heredado en etapas controladas, para que el negocio siga operando mientras el sistema se vuelve más fácil de cambiar.',
+  'Améliorez les logiciels PHP hérités par étapes contrôlées, pour que l’entreprise continue d’opérer pendant que le système devient plus facile à modifier.', 'Melorá software PHP bie ku etapas kontrolá, pa negosio por continua opera mientras sistema ta masi fasil pa cambia.');
+const service2Tags = pick(
+  ['PHP upgrades', 'Safer releases', 'Maintainable code'],
+  ['Mejoras de PHP', 'Lanzamientos más seguros', 'Código mantenible'],
+  ['Mises à niveau PHP', 'Versions plus sûres', 'Code maintenable'], ['Meyora di PHP', 'Vershon mas segur',
+  'Kódigo maintainable']
+);
+
+const service3Index = pick('03 / REPORT', '03 / REPORTAR', '03 / RAPPORTER', '03 / RAPORTÁ');
+const service3Title = pick('Operational data and reporting', 'Datos operativos y reportes', 'Données opérationnelles et rapports', 'Data operativ y raport');
+const service3Text = pick(
+  'Bring information together for useful reporting, better decisions and fewer spreadsheets held together by manual work.',
+  'Reúne la información para reportes útiles, mejores decisiones y menos hojas de cálculo sostenidas con trabajo manual.',
+  'Rassemblez les informations pour des rapports utiles, de meilleures décisions et moins de tableurs tenus par du travail manuel.', 'Reuní informashon pa raport útil, desisyon mas bon i ménos spreadsheet tenku ku trabayu manual.');
+const service3Tags = pick(
+  ['Data pipelines', 'Operational reporting', 'System health'],
+  ['Flujos de datos', 'Reportes operativos', 'Salud del sistema'],
+  ['Flux de données', 'Reporting opérationnel', 'Santé du système'], ['Fluj di data', 'Raport operativ',
+  'Saldud di sistema']
+);
+
+const approachEyebrow = pick('HOW WE WORK', 'CÓMO TRABAJAMOS', 'COMMENT NOUS TRAVAILLONS', 'KOMO NOS TA TRABAHA');
+const approachH2 = pick('Start with the real<br><em>day-to-day problem.</em>', 'Empecemos con el problema real<br><em>del día a día.</em>', 'Commençons par le vrai<br><em>problème du quotidien.</em>', 'Empešá ku problema real<br><em>di dia a dia.</em>');
+const approachIntro = pick(
+  'We learn how work moves through your business before choosing the technology. Then we make one useful improvement, prove it works and build from there.',
+  'Aprendemos cómo se mueve el trabajo en el negocio antes de elegir tecnología. Luego hacemos una mejora útil, la demostramos y construimos desde ahí.',
+  'Nous apprenons comment le travail circule dans l’entreprise avant de choisir la technologie. Puis nous faisons une amélioration utile, la prouvons et construisons à partir de là.', 'Nos ta aprendé kumo trabahu ta move den negosio antex ku nos elige teknoloji. Luego nos hasa un mejora útil, nos lo demonstrá i construi despues di esaki.');
+const approachCta = pick('Walk us through it', 'Recorramos el proceso', 'Parcourez le processus', 'Bissá e proseso');
+
+const step1Title = pick('Map the flow', 'Mapear el flujo', 'Cartographier le flux', 'Mapa e flujo');
+const step1Text = pick(
+  'Understand the people, tools and handoffs involved. Find where information gets lost or repeated.',
+  'Entender personas, herramientas y transiciones. Encontrar dónde se pierde o repite información.',
+  'Comprendre les personnes, les outils et les relais. Trouver où l’information se perd ou se répète.', 'Comprendí persona, tool y transishon. Halla undi informashon ta perdí o ta repetí.');
+const step2Title = pick('Choose a safe first move', 'Elegir el primer paso seguro', 'Choisir un premier pas sûr', 'Elegí e primer pas segur');
+const step2Text = pick(
+  'Agree on a small, measurable improvement and a plan that respects the systems already doing important work.',
+  'Acordar una mejora pequeña y medible, con un plan que respete los sistemas que ya hacen trabajo importante.',
+  'Convenir d’une petite amélioration mesurable et d’un plan qui respecte les systèmes déjà en place.', 'Acordá unika mehora chiki y medible, ku un plan ku respekta sistem nan ku ya ta haci trabahu importante.');
+const step3Title = pick('Build, verify, hand over', 'Construir, verificar, transferir', 'Construire, vérifier, transmettre', 'Konstrui, verifika, handoff');
+const step3Text = pick(
+  'Deliver the change with clear documentation, checks and a handover your team can use.',
+  'Entregar el cambio con documentación, controles y una transferencia que el equipo pueda usar.',
+  'Livrer le changement avec une documentation claire, des contrôles et une passation que l’équipe peut utiliser.', 'Entrega e cambi ku dokumentashon klar, kontròl y un handoff ku e team por usa.');
+const step4Title = pick('Keep improving', 'Seguir mejorando', 'Continuer à améliorer', 'Continua melorá');
+const step4Text = pick(
+  'Stay available for maintenance and the next improvement as your needs become clearer.',
+  'Seguir disponibles para mantenimiento y la siguiente mejora mientras las necesidades se clarifican.',
+  'Rester disponibles pour la maintenance et la prochaine amélioration, à mesure que vos besoins se précisent.', 'Keda disponibel pa mantenimentu y e siguiente mehora, mientres bo necesidat ta clarifiká.');
+
+const cultureEyebrow = pick('HOW WE WORK TOGETHER', 'CULTURA Y TRABAJO', 'NOTRE FAÇON DE TRAVAILLER', 'KOMO NOS TA TRABAHA HUNDI');
+const cultureH2 = pick('Remote by default.<br><em>Close by design.</em>', 'Trabajo remoto.<br><em>Cercanía deliberada.</em>', 'Télétravail par défaut.<br><em>Proximité assumée.</em>', 'Remotu pa default.<br><em>Proximidat deliberá.</em>');
+const cultureIntro = pick(
+  'We work across the Caribbean with clear agreements, thoughtful writing and room for focused work. The distance is remote; the collaboration is deliberate.',
+  'Trabajamos en el Caribe con acuerdos claros, escritura cuidadosa y tiempo para la concentración. La distancia es remota; la colaboración es deliberada.',
+  'Nous travaillons dans les Caraïbes avec des accords clairs, une rédaction soignée et du temps de concentration. La distance est distante ; la collaboration est délibérée.', 'Nos ta trabaha na Karibik ak akuerdo klar, skrisión ku ta warda bon, y tempu pa konsentrashon. Distansia ta remota; kolaborashon ta deliberá.');
+
+const market1Title = pick('Distribution & logistics', 'Distribución y logística', 'Distribution et logistique', 'Distribushon y logístika');
+const market1Text = pick(
+  'Orders, stock, delivery and finance moving through one dependable flow.',
+  'Pedidos, stock, entrega y finanzas moviéndose en un flujo confiable.',
+  'Commandes, stock, livraison et finances qui circulent dans un flux fiable.', 'Orden, stòk, entrega y finans moviendo den un fluj konfiabel.');
+const market2Title = pick('Finance & professional services', 'Finanzas y servicios profesionales', 'Finance et services professionnels', 'Finans y servisio profesional');
+const market2Text = pick(
+  'Less manual handling across client records, documents and business applications.',
+  'Menos trabajo manual en registros, documentos y aplicaciones de negocio.',
+  'Moins de saisie manuelle sur les dossiers clients, les documents et les applications métier.', 'Menos trabayu manual den registrashon, dokumenti y aplikashon di negosio.');
+const market3Title = pick('Multi-location operations', 'Operaciones multi-localización', 'Opérations multi-sites', 'Operashon multi-lugar');
+const market3Text = pick(
+  'Consistent information and clearer reporting across teams, branches and tools.',
+  'Información consistente y reportes más claros entre equipos, sucursales y herramientas.',
+  'Des informations cohérentes et des rapports plus clairs entre équipes, succursales et outils.', 'Informashon konsistente y raport mas klar entre team, filial y tool.');
+
+const insightsEyebrow = pick('ENGINEERING JOURNAL', 'DIARIO DE INGENIERÍA', 'JOURNAL D’INGÉNIERIE', 'DIWARIO DI INJENIERIA');
+const insightsH2 = pick('Practical notes for<br><em>systems that matter.</em>', 'Notas prácticas para<br><em>los sistemas que importan.</em>', 'Des notes pratiques pour<br><em>les systèmes qui comptent.</em>', 'Nota práktika pa<br><em>sistema ku ta importante.</em>');
+const insightsIntro = pick(
+  'Guides on PHP security, safer upgrades and integrations, written for people responsible for business software.',
+  'Guías sobre seguridad PHP, mejoras seguras e integraciones, escritas para quienes responden por el software de la empresa.',
+  'Des guides sur la sécurité PHP, les mises à niveau sûres et les intégrations, écrits pour ceux qui gèrent les logiciels de l’entreprise.', 'Guia so pa segurdat PHP, mehora segur y integrashon, skribi pa personan ku ta responsabel pa software di negosio.');
+
+const careersEyebrow = pick('CAREERS', 'VACANTES', 'CARRIÈRES', 'KARIERA');
+const careersH2 = pick('Build the team behind<br><em>better business systems.</em>', 'Construyamos el equipo detrás<br><em>de mejores sistemas.</em>', 'Construisons l’équipe derrière<br><em>de meilleurs systèmes.</em>', 'Konstrui e team patrá<br><em>di sistema mas bon.</em>');
+const careersIntro = pick(
+  'Explore current roles in systems integration and application modernization, plus the specialist capabilities Faro Systems plans to add as it grows.',
+  'Conoce los roles actuales en integración de sistemas y modernización de aplicaciones, y las capacidades que Faro Systems planea añadir.',
+  'Découvrez les postes actuels en intégration de systèmes et modernisation d’applications, ainsi que les expertises que Faro Systems prévoit d’ajouter à mesure qu’il grandit.', 'Konohe rol aktual den integrashon di sistema y modernizashon di aplikashon, y e kapasidad ku Faro Systems ta plan pa agregá.');
+const careersOpenCount = pick('3 open positions', '3 puestos abiertos', '3 postes ouverts', '3 posision habri');
+const careersCta = pick('View vacancies', 'Ver vacantes', 'Voir les postes', 'Mira posisionnan');
+
+const contactEyebrow = pick('START A CONVERSATION', 'INICIAR CONVERSACIÓN', 'COMMENCER UNE CONVERSATION', 'EMPIESA UN CONVERSASHON');
+const contactH2 = pick('What should work<br><em>better?</em>', '¿Qué debería<br><em>mejorar?</em>', 'Qu’est-ce qui devrait<br><em>mieux fonctionner ?</em>', 'Kiko lo mèr<br><em>melaora?</em>');
+const contactIntro = pick(
+  'Tell us what your team is working around. We’ll help you see whether an integration, a careful upgrade or a simpler process is the right first step.',
+  'Cuéntanos con qué trabaja tu equipo. Te ayudamos a ver si una integración, una mejora cuidadosa o un proceso más simple es el primer paso correcto.',
+  'Dites-nous ce sur quoi votre équipe bute. Nous vous aiderons à voir si une intégration, une mise à niveau prudente ou un processus plus simple est le bon premier pas.', 'Konte nos kiko e team ta trafika ku. Nos ta ayuda bo mira si un integrashon, un mehora ku ta warda i un proseso mas simplu ta e primer pas korekto.');
+const contactPromise = pick('A practical first conversation. No technical brief required.', 'Una conversación práctica. No se necesita breve técnico.', 'Une conversation pratique. Aucun brief technique requis.', 'Un conversashon práktiko. No mesteri brief tékniko.');
+
+const insight1Tag = pick('SECURITY BRIEFING', 'AVISO DE SEGURIDAD', 'ALERTE DE SÉCURITÉ', 'AVISO DI SEGURDAT');
+const insight1Date = pick('23 OCT 2026', '23 OCT 2026', '23 OCT 2026', '23 OKT 2026');
+const insight1Title = pick('PHP security update: what teams should do now', 'Actualización de seguridad PHP: qué deben hacer los equipos ahora', 'Mise à jour de sécurité PHP : que doivent faire les équipes maintenant', 'Meyora di segurdat PHP: kiko e team ta mesteri haci awor');
+const insight1Text = pick(
+  'A clear response plan for the PHP 8.5.12 security release, including inventory, patching and verification.',
+  'Un plan de respuesta claro para la versión 8.5.12, incluyendo inventario, parches y verificación.',
+  'Un plan de réponse clair pour la version 8.5.12, incluant inventaire, correctifs et vérification.', 'Un plan di responsa klar pa e vershon 8.5.12, inkluyendo inventario, patch y verifikashon.');
+const insight2Tag = pick('UPGRADES & MAINTENANCE', 'MEJORAS Y MANTENIMIENTO', 'MISES À NIVEAU ET MAINTENANCE', 'MEYORA Y MANTENIMIENTU');
+const insight2Evergreen = pick('ENGINEERING GUIDE', 'GUIA DE INGENIERÍA', 'GUIDE D’INGÉNIERIE', 'GUÍA DI INJENIERIA');
+const insight2Title = pick('Make PHP upgrades part of the operating calendar', 'Planifica mejoras de PHP dentro del calendario operativo', 'Planifiez les mises à niveau PHP dans le calendrier opérationnel', 'Planifica mehora di PHP den kalendari operativ');
+const insight2Text = pick(
+  'Use the support window to plan change before a version becomes an emergency.',
+  'Usa la ventana de soporte para planificar el cambio antes de que una versión se vuelva urgente.',
+  'Utilisez la fenêtre de support pour planifier le changement avant qu’une version ne devienne urgente.',
+  'Usa e ventana di suport pa planifica e cambi anvan un vershon ta bira urgente.'
+);
+const insight3Tag = pick('INTEGRATION', 'INTEGRACIÓN', 'INTÉGRATION', 'INTEGRASHON');
+const insight3Evergreen = pick('ENGINEERING GUIDE', 'GUIA DE INGENIERÍA', 'GUIDE D’INGÉNIERIE', 'GUÍA DI INJENIERIA');
+const insight3Title = pick('An integration is only useful when failure is handled', 'Una integración solo es útil cuando falla correctamente', 'Une intégration n’est utile que si elle gère les échecs', 'Un integrashon ta útil solament si e falla ku bon');
+const insight3Text = pick(
+  'Design for timeouts, duplicates and partial outages instead of assuming every request succeeds.',
+  'Diseña para timeouts, duplicados y caídas parciales antes de que afecten la operación.',
+  'Conceived pour les temps d’attente, les doublons et les pannes partielles, au lieu de supposer que chaque requête réussit.', 'Disiña pa timeout, duplikashon y caida parzial, en vez di asumi ke kada petision ta sirkula.');
+const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer le journal', 'Esplora e diwario');
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="hero section-wrap" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span>{heroEyebrow}</span></p>
+      <h1>{heroH1}</h1>
+      <p class="hero-lede">{heroLede}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#contact"><span>{heroCta}</span><span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#services"><span>{heroSecondary}</span><span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="hero-visual" role="img" aria-label="Illustration of business applications connected through a shared data flow">
+      <div class="visual-topline"><span>A clearer view of your operation</span><span class="visual-mode">ILLUSTRATIVE FLOW</span></div>
+      <div class="system-map">
+        <div class="map-grid" aria-hidden="true"></div>
+        <svg class="map-lines" viewBox="0 0 620 390" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M110 98 C190 98 190 170 270 170" />
+          <path d="M110 292 C190 292 190 220 270 220" />
+          <path d="M350 195 C430 195 425 110 505 110" />
+          <path d="M350 205 C430 205 425 282 505 282" />
+          <circle cx="270" cy="170" r="4" /><circle cx="270" cy="220" r="4" />
+          <circle cx="350" cy="195" r="4" /><circle cx="350" cy="205" r="4" />
+        </svg>
+        <div class="system-node node-orders"><span class="node-icon icon-order">↗</span><span><b>Orders</b><small>Online &amp; in person</small></span></div>
+        <div class="system-node node-finance"><span class="node-icon icon-finance">ƒ</span><span><b>Finance</b><small>Invoices &amp; payments</small></span></div>
+        <div class="integration-core"><span class="core-orbit orbit-one"></span><span class="core-orbit orbit-two"></span><span class="core-symbol">f</span><b>Connected workflow</b><small>Connected with care</small></div>
+        <div class="system-node node-inventory"><span class="node-icon icon-inventory">▤</span><span><b>Inventory</b><small>Stock &amp; fulfillment</small></span></div>
+        <div class="system-node node-customers"><span class="node-icon icon-customers">◎</span><span><b>Customers</b><small>Records &amp; follow-up</small></span></div>
+        <div class="map-caption"><span class="caption-line"></span><span>A typical example · your systems stay yours</span></div>
+      </div>
+      <div class="visual-bottomline"><span><b>01</b><span>Understand the flow</span></span><span><b>02</b><span>Connect the gaps</span></span><span><b>03</b><span>Keep improving</span></span></div>
+    </div>
+  </section>
+
+  <section class="signal-band" aria-label="Company focus">
+    <div class="signal-inner">
+      <span>{signalOne}</span><span class="signal-star">✳</span>
+      <span>{signalTwo}</span><span class="signal-star">✳</span>
+      <span>{signalThree}</span><span class="signal-star">✳</span>
+      <span>{signalFour}</span>
+    </div>
+  </section>
+
+  <section class="section-wrap services-section" id="services">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">01</span><span>{servicesEyebrow}</span></p>
+        <h2>{servicesH2}</h2>
+      </div>
+      <p class="section-intro">{servicesIntro}</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card service-card-featured">
+        <div class="card-top"><span class="service-index">{service1Index}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+        <div class="service-illustration ill-connect" aria-hidden="true">
+          <span class="mini-box mini-left">CRM</span><span class="mini-box mini-center">API</span><span class="mini-box mini-right">ERP</span>
+          <span class="mini-line mini-line-left"></span><span class="mini-line mini-line-right"></span><span class="mini-pulse"></span>
+        </div>
+        <h3>{service1Title}</h3>
+        <p>{service1Text}</p>
+        <ul class="service-tags"><li>{service1Tags[0]}</li><li>{service1Tags[1]}</li><li>{service1Tags[2]}</li></ul>
+      </article>
+      <article class="service-card">
+        <div class="card-top"><span class="service-index">{service2Index}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+        <div class="service-illustration ill-modernize" aria-hidden="true">
+          <span class="code-line line-a"></span><span class="code-line line-b"></span><span class="code-line line-c"></span><span class="code-line line-d"></span>
+          <span class="upgrade-chip"><span>PHP</span><span>→</span><span>8.x</span></span>
+        </div>
+        <h3>{service2Title}</h3>
+        <p>{service2Text}</p>
+        <ul class="service-tags"><li>{service2Tags[0]}</li><li>{service2Tags[1]}</li><li>{service2Tags[2]}</li></ul>
+      </article>
+      <article class="service-card">
+        <div class="card-top"><span class="service-index">{service3Index}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+        <div class="service-illustration ill-data" aria-hidden="true">
+          <span class="chart-axis axis-x"></span><span class="chart-axis axis-y"></span>
+          <span class="chart-bar bar-a"></span><span class="chart-bar bar-b"></span><span class="chart-bar bar-c"></span><span class="chart-bar bar-d"></span>
+          <span class="chart-trend"></span><span class="chart-point point-a"></span><span class="chart-point point-b"></span><span class="chart-point point-c"></span>
+        </div>
+        <h3>{service3Title}</h3>
+        <p>{service3Text}</p>
+        <ul class="service-tags"><li>{service3Tags[0]}</li><li>{service3Tags[1]}</li><li>{service3Tags[2]}</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="approach-section" id="approach">
+    <div class="section-wrap approach-wrap">
+      <div class="approach-copy">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-number">02</span><span>HOW WE WORK</span></p>
+        <h2>{approachH2}</h2>
+        <p class="approach-intro">{approachIntro}</p>
+        <a class="button button-light" href="#contact"><span>{approachCta}</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="approach-steps">
+        <article class="approach-step">
+          <span class="step-number">01</span>
+          <div><h3>{step1Title}</h3><p>{step1Text}</p></div>
+        </article>
+        <article class="approach-step">
+          <span class="step-number">02</span>
+          <div><h3>{step2Title}</h3><p>{step2Text}</p></div>
+        </article>
+        <article class="approach-step">
+          <span class="step-number">03</span>
+          <div><h3>{step3Title}</h3><p>{step3Text}</p></div>
+        </article>
+        <article class="approach-step">
+          <span class="step-number">04</span>
+          <div><h3>{step4Title}</h3><p>{step4Text}</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="culture-section" id="culture" aria-labelledby="culture-title">
+    <div class="section-wrap culture-wrap">
+      <div class="culture-intro">
+        <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">03</span><span>HOW WE WORK TOGETHER</span></p>
+        <h2 id="culture-title">{cultureH2}</h2>
+        <p>{cultureIntro}</p>
+        <div class="culture-stamp"><span class="culture-stamp-mark" aria-hidden="true">↗</span><span>CARIBBEAN<br>CONNECTED</span></div>
+      </div>
+      <div class="culture-grid">
+        <article class="culture-card culture-card-feature"><span class="culture-card-index">01 / REMOTE</span><span class="culture-icon" aria-hidden="true">◌</span><h3>Remote, with clear agreements</h3><p>We coordinate around shared Caribbean hours and protect time for focused work.</p></article>
+        <article class="culture-card"><span class="culture-card-index">02 / WRITING</span><span class="culture-icon" aria-hidden="true">↗</span><h3>We write things down</h3><p>Decisions, updates and practical guides stay available to the people doing the work.</p></article>
+        <article class="culture-card"><span class="culture-card-index">03 / CONTEXT</span><span class="culture-icon" aria-hidden="true">⌁</span><h3>Local context comes first</h3><p>We account for the tools, connectivity, payments and expectations clients actually work with.</p></article>
+        <article class="culture-card"><span class="culture-card-index">04 / DELIVERY</span><span class="culture-icon" aria-hidden="true">✓</span><h3>We own the handover</h3><p>We test changes with the people who use them and leave teams ready to understand and maintain the result.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap markets-section" id="markets">
+    <div class="markets-head">
+      <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">04</span><span>WHO WE HELP</span></p>
+      <div class="markets-title-row"><h2>Built around how<br><em>your business runs.</em></h2><p>A practical engineering partner for organizations that rely on several systems, custom software or data-heavy processes.</p></div>
+    </div>
+    <div class="market-list">
+      <div class="market-item"><span class="market-symbol">↗</span><div><h3>{market1Title}</h3><p>{market1Text}</p></div><span class="market-arrow">↗</span></div>
+      <div class="market-item"><span class="market-symbol">◌</span><div><h3>{market2Title}</h3><p>{market2Text}</p></div><span class="market-arrow">↗</span></div>
+      <div class="market-item"><span class="market-symbol">⌘</span><div><h3>{market3Title}</h3><p>{market3Text}</p></div><span class="market-arrow">↗</span></div>
+    </div>
+  </section>
+
+  <section class="section-wrap insights-preview" id="insights">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">05</span><span>{insightsEyebrow}</span></p>
+        <h2>{insightsH2}</h2>
+      </div>
+      <p class="section-intro">{insightsIntro}</p>
+    </div>
+    <div class="insight-preview-grid">
+      <a class="insight-preview-card insight-preview-feature" href="/en/insights/">
+        <div class="insight-preview-meta"><span>{insight1Tag}</span><span>{insight1Date}</span></div>
+        <h3>{insight1Title}</h3>
+        <p>{insight1Text}</p>
+        <span class="insight-read">Read article <b aria-hidden="true">↗</b></span>
+      </a>
+      <a class="insight-preview-card" href="/en/insights/">
+        <div class="insight-preview-meta"><span>{insight2Tag}</span><span>{insight2Evergreen}</span></div>
+        <h3>{insight2Title}</h3>
+        <p>{insight2Text}</p>
+        <span class="insight-read">Read article <b aria-hidden="true">↗</b></span>
+      </a>
+      <a class="insight-preview-card" href="/en/insights/">
+        <div class="insight-preview-meta"><span>{insight3Tag}</span><span>{insight3Evergreen}</span></div>
+        <h3>{insight3Title}</h3>
+        <p>{insight3Text}</p>
+        <span class="insight-read">Read article <b aria-hidden="true">↗</b></span>
+      </a>
+    </div>
+    <div class="insights-all-link"><a class="text-link" href="/en/insights/"><span>{insightsAll}</span><span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="careers-section" id="careers">
+    <div class="section-wrap careers-wrap careers-home-wrap">
+      <div class="careers-heading">
+        <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">06</span><span>{careersEyebrow}</span></p>
+        <div class="careers-title-row">
+          <h2>{careersH2}</h2>
+          <p>{careersIntro}</p>
+        </div>
+      </div>
+      <div class="home-careers-bottom">
+        <span class="open-role-count"><span class="open-role-dot"></span><strong>{careersOpenCount}</strong></span>
+        <a class="button button-primary" href="/en/careers/"><span>{careersCta}</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-orbit orbit-a" aria-hidden="true"></div><div class="contact-orbit orbit-b" aria-hidden="true"></div>
+    <div class="section-wrap contact-wrap">
+      <div class="contact-copy">
+        <p class="eyebrow eyebrow-light"><span class="eyebrow-number">07</span><span>{contactEyebrow}</span></p>
+        <h2>{contactH2}</h2>
+        <p>{contactIntro}</p>
+        <div class="contact-promise"><span class="promise-check">✓</span><span>{contactPromise}</span></div>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <label><span>Your name</span><input name="name" autocomplete="name" required /></label>
+        <label><span>Work email</span><input name="email" type="email" autocomplete="email" required /></label>
+        <label><span>Company</span><input name="company" autocomplete="organization" /></label>
+        <label><span>What would you like to improve?</span><textarea name="message" rows="3" required></textarea></label>
+        <button class="button button-submit" type="submit"><span>Send an enquiry</span><span aria-hidden="true">↗</span></button>
+        <p class="form-note" id="form-status" aria-live="polite">Your email app will open a draft for you to review before sending.</p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+---

@@ -1,0 +1,92 @@
+# ERPNext (Frappe) — Quick-Start Compose Template
+
+Status: SCAFFOLDED 5 NOV 2026 — STARTING POINT, VALIDATE BEFORE USE IN PRODUCTION.
+
+Based on the official `frappe/frappe_docker` production pattern (ERPNext v16).
+
+```yaml
+services:
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --bind
+      - 0.0.0.0
+      - --port
+      - "6379"
+      - --appendonly
+      - "yes"
+
+  db:
+    image: mariadb:10.6
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  erpnext:
+    image: frappe/erpnext:${ERPNEXT_VERSION:-v16}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      FRAPPE_SITE_NAME: ${FRAPPE_SITE_NAME:-erp.local}
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_ROOT_USER: root
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ""
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/method/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  db_data:
+  sites:
+  logs:
+```
+
+## First-run
+
+```bash
+docker compose up -d
+# create site / install app as documented in frappe_docker (e.g., `docker compose exec --workspace /frappe-bench bench new-site <site> ... && bench install-app erpnext`)
+```
+
+> **WARNING:** Verify image tags, compose structure and bench commands against the current upstream `frappe/frappe_docker` docs before production use.
+
+## Sizing
+
+- Min: 2 vCPU / 4 GB RAM / 40 GB SSD.
+- Recommended: 2 vCPU / 8 GB RAM / 100 GB SSD (ERPNext v16 ~2x faster, attachments grow).
+- Docker: v24+; Compose v2.
+
+## Next steps
+
+- Add ODOO / OPENEMR templates next (per vertical).
+- Wire Coolify: `coolify deploy` from this compose or Git-based deploy.
