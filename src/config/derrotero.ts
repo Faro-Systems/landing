@@ -1,4 +1,4 @@
-// Derrotero demo funnel link. The Render URL is not final yet:
-// set PUBLIC_DERROTERO_DEMO_URL at build time, or change the fallback here.
+// Derrotero demo funnel link. Set PUBLIC_DERROTERO_DEMO_URL at build time
+// to override, or change the fallback here.
 export const DERROTERO_DEMO_URL =
-  import.meta.env.PUBLIC_DERROTERO_DEMO_URL ?? 'https://derrotero.onrender.com/';
+  import.meta.env.PUBLIC_DERROTERO_DEMO_URL ?? 'https://derrotero-z36u.onrender.com/';
