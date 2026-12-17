@@ -86,7 +86,7 @@ const T = {
 const t = T[lang] ?? T.en;
 ---
 
-<BaseLayout title={t.title} description={t.description}>
+<BaseLayout title={t.title} description={t.description} lang={lang}>
   <section class="page-hero section-wrap">
     <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{t.eyebrow}</span></p>
     <h1>{t.h1}</h1>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+const navLinks = [
+  { href: `/${lang}/#services`, label: isEs ? 'Servicios' : 'Services' },
+  { href: `/${lang}/#approach`, label: isEs ? 'Nuestro proceso' : 'Our process' },
+  { href: `/${lang}/#markets`, label: isEs ? 'Mercados' : 'Markets' },
+  { href: `/${lang}/insights/`, label: isEs ? 'Diario técnico' : 'Insights' },
+  { href: `/${lang}/careers/`, label: isEs ? 'Carreras' : 'Careers' },
+];
+const contactHref = `/${lang}/#contact`;
+---
+
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href={`/${lang}/`}>
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>FARO</strong><small>SYSTEMS</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {navLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+    <div class="nav-actions">
+      <div class="language-switch" role="group" aria-label="Choose language">
+        <button type="button" data-lang-choice="en" aria-pressed={lang === 'en'}>EN</button>
+        <button type="button" data-lang-choice="es" aria-pressed={lang === 'es'}>ES</button>
+      </div>
+      <a class="nav-cta" href={contactHref}>Contact<span>↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    {navLinks.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
+    <a href={contactHref}>Contact</a>
+  </div>
+</header>

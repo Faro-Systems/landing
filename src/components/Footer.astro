@@ -1,0 +1,37 @@
+---
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+
+const navLinks = [
+  { href: `/${lang}/#services`, label: 'Services' },
+  { href: `/${lang}/#approach`, label: 'Our process' },
+  { href: `/${lang}/#markets`, label: 'Markets' },
+  { href: `/${lang}/insights/`, label: 'Insights' },
+  { href: `/${lang}/careers/`, label: 'Careers' },
+  { href: `/${lang}/privacy/`, label: 'Privacy' },
+];
+---
+
+<footer class="site-footer">
+  <div class="section-wrap footer-main">
+    <a class="brand brand-footer" href={`/${lang}/`}>
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>FARO</strong><small>SYSTEMS</small></span>
+    </a>
+    <p>Clearer systems. More room to move.</p>
+    <div class="footer-links">
+      {navLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+      <a class="back-top" href={`/${lang}/`}><span>Back to top</span><span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <div class="section-wrap footer-bottom">
+    <span>© <span id="year">2026</span> FARO SYSTEMS</span>
+    <span>Systems integration &amp; application modernization</span>
+    <span class="footer-languages">ENGLISH · ESPAÑOL</span>
+  </div>
+</footer>
