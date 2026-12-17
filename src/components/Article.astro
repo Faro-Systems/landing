@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DERROTERO_DEMO_URL } from '../config/derrotero';
+
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+}
+const { lang, title, description } = Astro.props;
+const es = lang === 'es';
+---
+
+<BaseLayout title={`${title} | Faro Systems`} description={description} lang={lang}>
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>DERROTERO · {es ? 'GUÍA' : 'GUIDE'}</span></p>
+    <h1>{title}</h1>
+    <p class="page-lede">{description}</p>
+  </section>
+  <section class="journal-articles">
+    <div class="section-wrap journal-article-list">
+      <article class="journal-article">
+        <div class="article-body">
+          <slot />
+          <p>
+            <a href={DERROTERO_DEMO_URL}>{es ? 'Probar la demo de Derrotero por 30 días' : 'Try the Derrotero demo for 30 days'}</a>
+            {' · '}
+            <a href={`/${lang}/derrotero/`}>{es ? 'Ver precios' : 'See pricing'}</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

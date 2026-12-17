@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/en';
+import { DERROTERO_DEMO_URL } from '../../config/derrotero';
+
+export async function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: locale }, props: { lang: locale } }));
+}
+
+const { lang } = Astro.props;
+const es = lang === 'es';
+const pick = (en: string, esText: string) => (es ? esText : en);
+
+const title = pick(
+  'Derrotero | Quote, project, time and invoice for firms in the Dominican Republic',
+  'Derrotero | Cotización, proyecto, tiempo y factura para firmas en República Dominicana'
+);
+const description = pick(
+  'Derrotero is PSA software for agencies, law and accounting firms and IT consultancies in the Dominican Republic and Latin America. ITBIS, NCF and DGII built in, WhatsApp quote approval, DOP and USD.',
+  'Derrotero es software PSA para agencias, firmas legales y contables e IT en República Dominicana y Latinoamérica. ITBIS, NCF y DGII integrados, aprobación por WhatsApp, DOP y USD.'
+);
+
+const steps = [
+  [pick('Quote', 'Cotización'), pick('Send a quote and let the client approve it from a WhatsApp link. No account needed.', 'Envía la cotización y el cliente la aprueba desde un enlace en WhatsApp. Sin crear cuenta.')],
+  [pick('Project', 'Proyecto'), pick('An approved quote becomes a project. Items become phases, budget excludes ITBIS.', 'La cotización aprobada se convierte en proyecto. Las partidas son fases y el presupuesto excluye el ITBIS.')],
+  [pick('Time', 'Tiempo'), pick('Approved time feeds project cost, so margin is visible before you invoice.', 'El tiempo aprobado alimenta el costo y el margen se ve antes de facturar.')],
+  [pick('Invoice', 'Factura'), pick('ITBIS 18%, NCF, retentions, RNC or cedula, DOP and USD with the rate stored.', 'ITBIS 18%, NCF, retenciones, RNC o cédula, DOP y USD con la tasa guardada.')],
+];
+
+const plans = [
+  ['Esencial', '49', pick('Small teams getting quotes and invoices in order.', 'Equipos pequeños ordenando cotizaciones y facturas.')],
+  ['Profesional', '99', pick('Projects, time, margin and WhatsApp approval for growing firms.', 'Proyectos, tiempo, margen y aprobación por WhatsApp para firmas en crecimiento.')],
+  ['Firma', '199', pick('Larger firms with more people, clients and reporting needs.', 'Firmas grandes con más gente, clientes y reportes.')],
+];
+
+const articles = [
+  ['cotizaciones-aprobacion-whatsapp', pick('Quote approval by WhatsApp in the Dominican Republic', 'Cotizaciones con aprobación por WhatsApp en República Dominicana')],
+  ['facturas-itbis-ncf-dgii', pick('Invoices with ITBIS, NCF and DGII without the pain', 'Facturas con ITBIS, NCF y DGII sin dolor')],
+  ['margen-proyectos-agencias', pick('Agency project margin: budget minus hours', 'Margen de proyecto para agencias: presupuesto menos horas')],
+];
+---
+
+<BaseLayout title={title} description={description} lang={lang}>
+  <section class="page-hero section-wrap">
+    <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>DERROTERO · FARO SYSTEMS</span></p>
+    <h1>{pick('Quote. Project. Time. Invoice.', 'Cotización. Proyecto. Tiempo. Factura.')}</h1>
+    <p class="page-lede">{description}</p>
+    <div class="hero-actions" style="margin-top:28px">
+      <a class="button button-primary" href={DERROTERO_DEMO_URL}><span>{pick('Try the 30 day demo', 'Probar demo 30 días')}</span><span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#pricing"><span>{pick('See pricing', 'Ver precios')}</span><span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="reviewed-note">{pick('The demo creates your own seeded firm. No onboarding, your data stays separate, 30 days to try it with real work.', 'La demo crea tu propia firma con datos de ejemplo. Sin onboarding, tus datos quedan separados, 30 días para probarlo con trabajo real.')}</p>
+  </section>
+
+  <section class="section-wrap services-section">
+    <div class="service-grid">
+      {steps.map(([name, text], i) => (
+        <article class="service-card">
+          <div class="card-top"><span class="service-index">0{i + 1} / DERROTERO</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-wrap" id="pricing" style="padding-bottom:100px">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">01</span><span>{pick('PRICING', 'PRECIOS')}</span></p>
+        <h2>{pick('Per firm, per month.', 'Por firma, por mes.')}</h2>
+      </div>
+      <p class="section-intro">{pick('USD, per firm per month. Start with the free 30 day demo, pay when it earns its place.', 'USD, por firma por mes. Empieza con la demo gratis de 30 días y paga cuando se gane su lugar.')}</p>
+    </div>
+    <div class="service-grid">
+      {plans.map(([name, price, text]) => (
+        <article class={name === 'Profesional' ? 'service-card service-card-featured' : 'service-card'}>
+          <div class="card-top"><span class="service-index">{name.toUpperCase()}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+          <h3>USD {price}<small> /{pick('month', 'mes')}</small></h3>
+          <p>{text}</p>
+          <a class="text-link" href={DERROTERO_DEMO_URL}><span>{pick('Start demo', 'Empezar demo')}</span><span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-wrap" style="padding-bottom:110px">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">02</span><span>{pick('GUIDES', 'GUÍAS')}</span></p>
+        <h2>{pick('Built for how business works here.', 'Hecho para cómo se trabaja aquí.')}</h2>
+      </div>
+    </div>
+    <div class="journal-grid">
+      {articles.map(([slug, name]) => (
+        <a class="journal-card" href={`/${lang}/insights/${slug}/`}>
+          <div class="journal-card-meta"><span>DERROTERO</span><span>DGII · ITBIS · NCF</span></div>
+          <h3>{name}</h3>
+          <span class="journal-read">{pick('Read the guide', 'Leer la guía')} <b aria-hidden="true">↗</b></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
