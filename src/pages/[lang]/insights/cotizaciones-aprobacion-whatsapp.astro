@@ -1,0 +1,36 @@
+---
+import Article from '../../../components/Article.astro';
+import { locales } from '../../../i18n/en';
+
+export async function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: locale }, props: { lang: locale } }));
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const title = es
+  ? 'Cotizaciones con aprobación por WhatsApp en República Dominicana'
+  : 'Quote approval by WhatsApp in the Dominican Republic';
+const description = es
+  ? 'Cómo aprobar cotizaciones por WhatsApp acelera ventas de agencias y firmas en RD y Latinoamérica.'
+  : 'How WhatsApp quote approval speeds up sales for agencies and firms in the Dominican Republic and Latin America.';
+---
+
+<Article lang={lang} title={title} description={description}>
+  {es ? (
+    <>
+      <p>En República Dominicana el negocio se mueve por WhatsApp. Una cotización en PDF por correo se pierde; un enlace de aprobación en el chat se toca, se lee y se aprueba.</p>
+      <h2>Qué debe tener el enlace</h2>
+      <p>Total claro con ITBIS, alcance, moneda DOP o USD, botón aprobar y rechazar, sin crear cuenta. Al aprobar, la cotización se convierte en proyecto sin copiar datos.</p>
+      <h2>En Derrotero</h2>
+      <p>La cotización aprobada crea el proyecto, las fases salen de las partidas y el presupuesto excluye el ITBIS, porque el impuesto no es ingreso.</p>
+    </>
+  ) : (
+    <>
+      <p>In the Dominican Republic, business moves on WhatsApp. A quote PDF in email gets lost; an approval link in the chat gets tapped, read and approved.</p>
+      <h2>What the link needs</h2>
+      <p>A clear total with ITBIS, scope, DOP or USD currency, approve and reject buttons, and no account to create. On approval, the quote becomes a project without copying data.</p>
+      <h2>In Derrotero</h2>
+      <p>The approved quote creates the project, items become phases, and the budget excludes ITBIS, because tax is not revenue.</p>
+    </>
+  )}
+</Article>

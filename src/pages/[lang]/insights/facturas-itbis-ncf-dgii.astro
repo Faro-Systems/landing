@@ -1,0 +1,34 @@
+---
+import Article from '../../../components/Article.astro';
+import { locales } from '../../../i18n/en';
+
+export async function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: locale }, props: { lang: locale } }));
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const title = es ? 'Facturas con ITBIS, NCF y DGII sin dolor' : 'Invoices with ITBIS, NCF and DGII without the pain';
+const description = es
+  ? 'ITBIS 18%, NCF, retenciones y DOP/USD: lo que un sistema de facturación en RD debe calcular bien.'
+  : 'ITBIS 18%, NCF, retentions and DOP/USD: what an invoicing system in the Dominican Republic must calculate correctly.';
+---
+
+<Article lang={lang} title={title} description={description}>
+  {es ? (
+    <>
+      <p>Facturar en RD no es solo poner un total. ITBIS 18%, comprobante NCF, retenciones, RNC o cédula del cliente y trabajos en DOP y USD deben convivir sin hojas de cálculo paralelas.</p>
+      <h2>Errores caros</h2>
+      <p>Contar el ITBIS como ingreso infla el margen. Olvidar una retención descuadra el pago. Mezclar monedas sin tasa guardada hace imposible auditar.</p>
+      <h2>En Derrotero</h2>
+      <p>Subtotal, ITBIS, retención, total y balance se calculan en el sistema, con NCF y tasa de cambio guardados en la factura.</p>
+    </>
+  ) : (
+    <>
+      <p>Invoicing in the Dominican Republic is not just a total. ITBIS 18%, NCF receipts, retentions, client RNC or cedula, and work in DOP and USD all have to live together without parallel spreadsheets.</p>
+      <h2>Expensive mistakes</h2>
+      <p>Counting ITBIS as revenue inflates margin. Forgetting a retention breaks the payment. Mixing currencies without a stored rate makes auditing impossible.</p>
+      <h2>In Derrotero</h2>
+      <p>Subtotal, ITBIS, retention, total and balance are calculated in the system, with NCF and exchange rate stored on the invoice.</p>
+    </>
+  )}
+</Article>

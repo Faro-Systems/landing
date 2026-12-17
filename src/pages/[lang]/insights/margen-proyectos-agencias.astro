@@ -1,0 +1,36 @@
+---
+import Article from '../../../components/Article.astro';
+import { locales } from '../../../i18n/en';
+
+export async function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: locale }, props: { lang: locale } }));
+}
+const { lang } = Astro.props;
+const es = lang === 'es';
+const title = es
+  ? 'Margen de proyecto para agencias: presupuesto menos horas'
+  : 'Agency project margin: budget minus hours';
+const description = es
+  ? 'Cómo saber si un proyecto de agencia gana dinero antes de facturar, con tiempo aprobado y costo real.'
+  : 'How to know if an agency project makes money before invoicing, with approved time and real cost.';
+---
+
+<Article lang={lang} title={title} description={description}>
+  {es ? (
+    <>
+      <p>Muchas agencias saben cuánto facturaron, no cuánto ganaron. El margen aparece cuando el presupuesto se compara con el costo de las horas aprobadas.</p>
+      <h2>La fórmula simple</h2>
+      <p>Margen = presupuesto sin ITBIS menos costo de tiempo aprobado. Si el margen cae cada semana, el proyecto avisa antes de cerrar.</p>
+      <h2>En Derrotero</h2>
+      <p>El tiempo aprobado alimenta el costo del proyecto y el margen se actualiza solo, sin reportes manuales.</p>
+    </>
+  ) : (
+    <>
+      <p>Many agencies know what they invoiced, not what they earned. Margin appears when the budget is compared with the cost of approved hours.</p>
+      <h2>The simple formula</h2>
+      <p>Margin = budget without ITBIS minus approved time cost. If margin drops every week, the project warns you before it closes.</p>
+      <h2>In Derrotero</h2>
+      <p>Approved time feeds project cost and margin updates itself, without manual reports.</p>
+    </>
+  )}
+</Article>
