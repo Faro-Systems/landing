@@ -98,7 +98,7 @@ const applicationError = isEs
 <BaseLayout title={title} description={description} lang={lang}>
   <section class="page-hero section-wrap">
     <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{heroEyebrow}</span></p>
-    <h1>{heroH1}</h1>
+    <h1 set:html={heroH1} />
     <p class="page-lede">{heroLede}</p>
   </section>
 
@@ -106,7 +106,7 @@ const applicationError = isEs
     <div class="section-wrap careers-culture-wrap">
       <div class="careers-culture-heading">
         <p class="eyebrow eyebrow-light"><span class="eyebrow-number">01</span><span>{cultureEyebrow}</span></p>
-        <h2 id="remote-culture-title">{cultureH2}</h2>
+        <h2 id="remote-culture-title" set:html={cultureH2} />
       </div>
       <div class="remote-principles">
         <article class="remote-principle"><span class="remote-principle-number">01</span><div><h3>{principle1Title}</h3><p>{principle1Text}</p></div></article>

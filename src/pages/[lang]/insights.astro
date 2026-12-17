@@ -57,7 +57,7 @@ const insightsAll = isEs ? 'Explora el diario' : 'All articles ↑';
 <BaseLayout title={title} description={description} lang={lang}>
   <section class="page-hero section-wrap">
     <p class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span><span>{insightsEyebrow}</span></p>
-    <h1>{insightsH1}</h1>
+    <h1 set:html={insightsH1} />
     <p class="page-lede">{insightsLede}</p>
     <p class="reviewed-note">{insightsReviewedNote}</p>
   </section>

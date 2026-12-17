@@ -186,7 +186,7 @@ const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer l
   <section class="hero section-wrap" id="top">
     <div class="hero-copy">
       <p class="eyebrow"><span class="eyebrow-dot"></span><span>{heroEyebrow}</span></p>
-      <h1>{heroH1}</h1>
+      <h1 set:html={heroH1} />
       <p class="hero-lede">{heroLede}</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#contact"><span>{heroCta}</span><span aria-hidden="true">↗</span></a>
@@ -229,7 +229,7 @@ const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer l
     <div class="section-heading">
       <div>
         <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">01</span><span>{servicesEyebrow}</span></p>
-        <h2>{servicesH2}</h2>
+        <h2 set:html={servicesH2} />
       </div>
       <p class="section-intro">{servicesIntro}</p>
     </div>
@@ -272,7 +272,7 @@ const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer l
     <div class="section-wrap approach-wrap">
       <div class="approach-copy">
         <p class="eyebrow eyebrow-light"><span class="eyebrow-number">02</span><span>HOW WE WORK</span></p>
-        <h2>{approachH2}</h2>
+        <h2 set:html={approachH2} />
         <p class="approach-intro">{approachIntro}</p>
         <a class="button button-light" href="#contact"><span>{approachCta}</span><span aria-hidden="true">↗</span></a>
       </div>
@@ -301,7 +301,7 @@ const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer l
     <div class="section-wrap culture-wrap">
       <div class="culture-intro">
         <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">03</span><span>HOW WE WORK TOGETHER</span></p>
-        <h2 id="culture-title">{cultureH2}</h2>
+        <h2 id="culture-title" set:html={cultureH2} />
         <p>{cultureIntro}</p>
         <div class="culture-stamp"><span class="culture-stamp-mark" aria-hidden="true">↗</span><span>CARIBBEAN<br>CONNECTED</span></div>
       </div>
@@ -330,7 +330,7 @@ const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer l
     <div class="section-heading">
       <div>
         <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">05</span><span>{insightsEyebrow}</span></p>
-        <h2>{insightsH2}</h2>
+        <h2 set:html={insightsH2} />
       </div>
       <p class="section-intro">{insightsIntro}</p>
     </div>
@@ -362,7 +362,7 @@ const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer l
       <div class="careers-heading">
         <p class="eyebrow eyebrow-muted"><span class="eyebrow-number">06</span><span>{careersEyebrow}</span></p>
         <div class="careers-title-row">
-          <h2>{careersH2}</h2>
+          <h2 set:html={careersH2} />
           <p>{careersIntro}</p>
         </div>
       </div>
@@ -378,7 +378,7 @@ const insightsAll = pick('Explore the journal', 'Explora el diario', 'Explorer l
     <div class="section-wrap contact-wrap">
       <div class="contact-copy">
         <p class="eyebrow eyebrow-light"><span class="eyebrow-number">07</span><span>{contactEyebrow}</span></p>
-        <h2>{contactH2}</h2>
+        <h2 set:html={contactH2} />
         <p>{contactIntro}</p>
         <div class="contact-promise"><span class="promise-check">✓</span><span>{contactPromise}</span></div>
       </div>
